@@ -1,73 +1,62 @@
-# React + TypeScript + Vite
+# Corso React – Giorno 5
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Esercizi pratici su useEffect 
 
-Currently, two official plugins are available:
+### Esercizio 1 – Titolo dinamico
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Crea un componente Counter che usa useState per contare i click.
+Usa useEffect per sincronizzare document.title con il valore del contatore (es. 'Click: 3').
+Il titolo deve aggiornarsi ogni volta che cambia il contatore. 
 
-## React Compiler
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Esercizio 2 – Timer con cleanup
 
-## Expanding the ESLint configuration
+Crea un timer che incrementa un contatore ogni secondo usando setInterval.
+Attiva il timer al mount e fermalo al click di un bottone 'Stop'.
+Assicurati di fare cleanup nel return dell'useEffect per evitare memory leak.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Esercizio 3 – Listener di resize con cleanup
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Crea un componente che mostri la larghezza della finestra.
+Usa useEffect per aggiungere un listener 'resize' su window.
+Aggiorna lo stato alla variazione e rimuovi il listener nel cleanup.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Esercizio 4 – Fetch con AbortController
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Crea un componente che fetcha i dettagli di un prodotto quando cambia un 'productId' nello stato.
+Usa useEffect con AbortController per abortire la fetch se il componente si smonta o il productId cambia rapidamente.
+Gestisci loading, data ed errori.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+
+### Esercizio 5 – Split di effetti e localStorage
+
+Crea un form di preferenze con tema ('light'/'dark') e lingua ('it'/'en').
+Usa un primo useEffect per caricare le preferenze da localStorage al mount.
+Usa un secondo useEffect per salvare le preferenze ad ogni modifica.
+
+
+### Esercizio 6 – useLayoutEffect per evitare flicker (bonus)
+
+Crea una lista scrollabile filtrabile per categoria.
+Quando cambia il filtro, scorri in cima alla lista prima del paint per evitare flicker.
+Usa useLayoutEffect e una ref al contenitore.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
